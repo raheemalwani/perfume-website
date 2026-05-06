@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Montserrat", sans-serif;
+  --color-brand-cream: #F5F5F0;
+  --color-brand-ink: #0A0A0A;
+  --color-brand-gold: #C5A059;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-ink text-brand-cream;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
