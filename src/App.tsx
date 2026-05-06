@@ -17,7 +17,8 @@ import {
   Facebook, 
   Twitter,
   ChevronRight,
-  ChevronLeft
+  ChevronLeft,
+  Star,
 } from 'lucide-react';
 import { PERFUMES, Perfume } from './constants';
 
@@ -248,6 +249,42 @@ export default function App() {
           </div>
         </section>
 
+        {/* Testimonials */}
+        <section className="bg-brand-ink py-32 border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-8">
+            <div className="text-center mb-20 italic">
+              <span className="text-brand-gold text-[10px] uppercase tracking-[0.4em] font-bold mb-4 block">Testimonials</span>
+              <h2 className="text-5xl font-serif text-brand-cream">Voices of Elegance</h2>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { name: 'Elena R.', role: 'Fashion Consultant', quote: 'Soirée de Soie is purely addictive. It captures a structural precision I haven\'t found elsewhere.' },
+                { name: 'Marcus T.', role: 'Architect', quote: 'Lumière Noire has a depth that feels like a physical space. It is my signature since day one.' },
+                { name: 'Sophia W.', role: 'Floral Designer', quote: 'The botanical extraction is unparalleled. This is liquid gold in the form of scent.' }
+              ].map((t, i) => (
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.2 }}
+                  viewport={{ once: true }}
+                  className="bg-zinc-900/40 p-10 border border-white/5 relative group"
+                >
+                  <div className="text-brand-gold mb-8 flex gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+                    {[1, 2, 3, 4, 5].map(s => <Star key={s} size={10} fill="currentColor" />)}
+                  </div>
+                  <p className="text-lg font-serif italic mb-10 text-brand-cream/80 leading-relaxed">"{t.quote}"</p>
+                  <div className="pt-6 border-t border-white/5">
+                    <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-cream">{t.name}</h4>
+                    <p className="text-[9px] text-brand-gold uppercase tracking-[0.2em] mt-2 font-medium">{t.role}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Newsletter */}
         <section className="py-32 px-8 text-center bg-[#050505] border-t border-white/10">
           <div className="max-w-2xl mx-auto">
@@ -388,6 +425,35 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Floating WhatsApp Button */}
+      <a 
+        href="https://wa.me/1234567890" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-8 left-8 z-[80] group flex items-center gap-4 transition-all duration-500"
+      >
+        <div className="relative">
+          <div className="absolute inset-0 bg-brand-gold blur-lg opacity-0 group-hover:opacity-40 transition-opacity duration-500" />
+          <div className="relative w-14 h-14 bg-brand-ink border border-white/20 rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-ink transition-all duration-500 shadow-2xl">
+            <svg 
+              viewBox="0 0 24 24" 
+              width="24" 
+              height="24" 
+              fill="currentColor" 
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.171.823-.339.049-.779.055-1.258-.1-.239-.078-.541-.189-.881-.337-1.442-.625-2.385-2.106-2.457-2.203-.072-.096-.604-.803-.604-1.532 0-.729.382-1.087.521-1.233.142-.146.307-.183.409-.183h.293c.094 0 .221-.036.339.255l.478 1.15c.044.1.072.2.034.275-.038.077-.058.125-.116.194-.058.07-.122.155-.174.209-.06.064-.122.134-.052.256.07.122.31 1.026.666 1.342.457.406.845.533.966.593.123.059.195.049.266-.03.072-.081.306-.358.388-.481.082-.123.164-.103.277-.063l1.116.525c.114.053.188.08.23.15.042.069.042.401-.102.806z"/>
+              <path d="M12.188 2.01c-5.502 0-9.976 4.474-9.976 9.977 0 1.954.563 3.775 1.536 5.315l-1.631 5.952 6.1-1.601c1.554.851 3.336 1.336 5.23 1.336 5.502 0 9.977-4.474 9.977-9.976s-4.475-9.977-9.976-9.977zm0 18.232c-1.841 0-3.551-.531-4.996-1.444l-.358-.226-3.714.975 1-3.639-.249-.395c-.838-1.335-1.324-2.92-1.324-4.613 0-4.551 3.704-8.255 8.255-8.255s8.255 3.704 8.255 8.255-3.704 8.255-8.255 8.255z"/>
+            </svg>
+          </div>
+        </div>
+        <div className="overflow-hidden max-w-0 group-hover:max-w-[200px] transition-all duration-700 ease-out whitespace-nowrap">
+          <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold bg-brand-ink/80 backdrop-blur-md px-4 py-2 border border-white/10 rounded-full">
+            Consult a Perfumer
+          </span>
+        </div>
+      </a>
     </div>
   );
 }
